@@ -1,0 +1,90 @@
+
+/* NOIRE — CINEMATIC ANIMATIONS */
+
+.hero-content {
+    opacity: 0;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(55px);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-45px);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(45px);
+}
+
+.hero-bg {
+    will-change: transform;
+}
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: #090807;
+    pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+
+.product-image,
+.gallery-item,
+.special-card,
+.experience-card {
+    overflow: hidden;
+}
+
+.btn-gold {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-gold::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    transform: skewX(-20deg);
+    background: rgba(255,255,255,.25);
+    transition: .7s;
+}
+
+.btn-gold:hover::after {
+    left: 150%;
+}
+
+.gold-dot {
+    display: inline-block;
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    background: #c69a62;
+    animation: goldPulse 2s infinite;
+}
+
+@keyframes goldPulse {
+    50% { opacity: .3; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-content,
+    .reveal,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+
+    .page-transition {
+        display: none;
+    }
+}
